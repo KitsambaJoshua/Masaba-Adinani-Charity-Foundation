@@ -14,7 +14,10 @@ function setDark(enabled) {
 
 menu.hidden = false;
 theme.hidden = false;
-setMenu(false);
+const desktop = window.matchMedia('(min-width: 761px)');
+function syncNavigation() { setMenu(desktop.matches); menu.hidden = desktop.matches; }
+syncNavigation();
+desktop.addEventListener('change', syncNavigation);
 try {
   setDark(localStorage.getItem('macf-theme') === 'dark');
 } catch {
@@ -23,7 +26,7 @@ try {
 
 menu.addEventListener('click', () => setMenu(nav.hidden));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !nav.hidden) {
+  if (event.key === 'Escape' && !desktop.matches && !nav.hidden) {
     setMenu(false);
     menu.focus();
   }
