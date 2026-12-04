@@ -21,3 +21,17 @@ theme.addEventListener('click', () => {
     // The theme still applies for this visit when storage is unavailable.
   }
 });
+
+const siteMenu = document.querySelector('#site-menu');
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && siteMenu.open) {
+    siteMenu.open = false;
+    siteMenu.querySelector('summary').focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (siteMenu.open && !siteMenu.contains(event.target)) siteMenu.open = false;
+});
+siteMenu.addEventListener('focusout', event => {
+  if (event.relatedTarget && !siteMenu.contains(event.relatedTarget)) siteMenu.open = false;
+});
