@@ -194,7 +194,6 @@ body.dark .eyebrow{color:var(--gold)}
 .footer-grid a:hover{text-decoration:underline}
 .footer-grid p{color:#d5e4d8;font-size:.95rem}
 .footer-bottom{border-top:1px solid #ffffff33;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1rem;color:#d5e4d8;font-size:.8rem}
-@media(min-width:761px){#menu{display:none}}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:1fr 1fr}.quick{gap:.65rem}}
 @media(max-width:760px){.wrap{width:min(100% - 2rem,78rem)}.bar{min-height:4.8rem}.brand{font-size:1.15rem}.hero-inner{padding-block:3rem}.hero .detail[role="img"]{min-height:11rem}.feature-grid,.photo-pair,.guide-inner{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}nav a{white-space:normal}.trust-inner{grid-template-columns:1fr}.trust-inner div{padding-block:.3rem}}
 @media(max-width:520px){.cards,.initiative-cards,.steps{grid-template-columns:1fr}.footer-grid{gap:1.5rem;grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.brand{font-size:1.05rem}.hero .lead{font-size:1.04rem}.hero-inner{gap:1.5rem}.cards article{padding:1.2rem}}
@@ -208,3 +207,42 @@ nav a.donate-nav { background: var(--gold); color: #123f30; font-weight: 750; te
 .enquiry-form textarea { resize: vertical; }
 .enquiry-form p { margin: 0; color: var(--muted); }
 .enquiry-form button { justify-self: start; }
+
+/* Keep the full navigation in view while letting phone content reflow. */
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; gap: .5rem; padding-block: .65rem; min-height: 4rem; }
+  .quick { display: flex; margin: 0; }
+  .quick > a:first-child { display: none; }
+  .quick .button { min-height: 44px; padding: .55rem .8rem; }
+  #theme { min-width: 44px; }
+  nav {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr));
+    align-items: stretch;
+    gap: .2rem;
+    padding-block: .45rem;
+  }
+  nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .35rem .2rem;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  nav a[aria-current] { background: var(--wash); }
+  nav a.donate-nav { background: var(--gold); }
+  .hero-inner { padding-block: clamp(1.8rem, 5vw, 3rem); }
+  .hero h1 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); }
+  .content { padding-block: clamp(2rem, 5vw, 3rem); }
+  .hero-inner > *, .guide-inner > *, .footer-grid > * { min-width: 0; }
+  .guide a, .cards a { max-width: 100%; overflow-wrap: break-word; }
+  .breadcrumb { align-items: center; }
+}
+
+@media (min-width: 600px) and (max-width: 760px) {
+  .hero-inner:has(.mosque-photo) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .trust-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
