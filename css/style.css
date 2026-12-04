@@ -199,3 +199,12 @@ body.dark .eyebrow{color:var(--gold)}
 @media(max-width:760px){.wrap{width:min(100% - 2rem,78rem)}.bar{min-height:4.8rem}.brand{font-size:1.15rem}.hero-inner{padding-block:3rem}.hero .detail[role="img"]{min-height:11rem}.feature-grid,.photo-pair,.guide-inner{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}nav a{white-space:normal}.trust-inner{grid-template-columns:1fr}.trust-inner div{padding-block:.3rem}}
 @media(max-width:520px){.cards,.initiative-cards,.steps{grid-template-columns:1fr}.footer-grid{gap:1.5rem;grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.brand{font-size:1.05rem}.hero .lead{font-size:1.04rem}.hero-inner{gap:1.5rem}.cards article{padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+nav a.donate-nav { background: var(--gold); color: #123f30; font-weight: 750; text-align: center; }
+.portrait-space { display: grid; place-items: center; min-height: 11rem; border: 1px dashed var(--line); border-radius: .6rem; background: var(--wash); color: var(--muted); }
+.enquiry-form { max-width: 40rem; display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+.enquiry-form label { display: grid; gap: .35rem; font-weight: 650; }
+.enquiry-form input, .enquiry-form select, .enquiry-form textarea { width: 100%; min-width: 0; padding: .7rem; border: 1px solid var(--muted); border-radius: .35rem; background: var(--paper); color: var(--ink); font: inherit; }
+.enquiry-form textarea { resize: vertical; }
+.enquiry-form p { margin: 0; color: var(--muted); }
+.enquiry-form button { justify-self: start; }
