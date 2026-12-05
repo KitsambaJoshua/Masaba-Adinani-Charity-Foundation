@@ -1,3 +1,14 @@
+const header = document.querySelector('header');
+function reserveHeaderSpace() {
+  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+}
+reserveHeaderSpace();
+if ('ResizeObserver' in window) {
+  new ResizeObserver(reserveHeaderSpace).observe(header);
+} else {
+  window.addEventListener('resize', reserveHeaderSpace);
+}
+
 const theme = document.querySelector('#theme');
 
 function setDark(enabled) {

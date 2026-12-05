@@ -16,7 +16,7 @@ a:hover { text-decoration: underline; }
 .skip { position: absolute; left: 1rem; top: -6rem; background: white; color: black; z-index: 6; padding: .6rem; }
 .skip:focus { top: .4rem; }
 .wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
-header { border-top: 4px solid #ae8e49; background: var(--paper); position: sticky; top: 0; z-index: 2; }
+header { border-top: 4px solid #ae8e49; background: var(--paper); position: fixed; inset: 0 0 auto; z-index: 2; }
 .bar, .brand, .quick, .foot, .foot div, .actions { display: flex; align-items: center; gap: 1rem; }
 .bar { min-height: 5.2rem; }
 .brand { margin-right: auto; text-decoration: none; font: bold 1.4rem/1.1 Georgia, serif; gap: .7rem; }
@@ -129,7 +129,9 @@ footer .brand img { width: 48px; height: 48px; }
 /* MACF refined visual system */
 :root{--paper:#fdfcf7;--wash:#eef3e9;--ink:#163f30;--muted:#415b50;--line:#d0d9ca;--card:#fffefa;--shadow:0 12px 28px rgba(16,55,38,.065)}
 body.dark{--card:#192f25;--shadow:none;--paper:#13291f;--wash:#20392c;--ink:#f2f6eb;--muted:#c4d5ca;--line:#456152}
-html{scroll-behavior:smooth;scroll-padding-top:7rem}
+:root { --header-height: calc(5.8rem + 5px); }
+body { padding-top: var(--header-height); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + .5rem); }
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}
 .wrap{width:min(100% - 3rem,78rem)}
 header{border-top-width:5px}
@@ -264,7 +266,7 @@ nav a.donate-nav { background: var(--gold); color: #123f30; font-weight: 750; te
 .page-directory {
   position: absolute; inset: 100% 0 auto; margin: auto; width: min(calc(100% - 2rem), 78rem);
   display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; padding: 1rem;
-  max-height: min(65vh, calc(100dvh - 8rem)); overflow: auto; overscroll-behavior: contain; background: var(--card); color: var(--ink);
+  max-height: min(65vh, calc(100dvh - var(--header-height))); overflow: auto; overscroll-behavior: contain; background: var(--card); color: var(--ink);
   border: 1px solid var(--line); border-radius: 0 0 .75rem .75rem; box-shadow: var(--shadow);
 }
 .page-directory > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); align-content: start; }
@@ -276,7 +278,7 @@ nav a.donate-nav { background: var(--gold); color: #123f30; font-weight: 750; te
   .page-directory > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 460px) {
-  html { scroll-padding-top: 8rem; }
+  :root { --header-height: 8rem; }
   .bar { justify-content: center; }
   .bar .brand { margin-inline: auto; }
   .header-controls { flex-basis: 100%; justify-content: center; }
