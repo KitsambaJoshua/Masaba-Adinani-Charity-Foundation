@@ -10,6 +10,9 @@ if ('ResizeObserver' in window) {
 }
 
 const theme = document.querySelector('#theme');
+// Keep the visual and keyboard order identical: theme, menu, donate.
+const menuControl = document.querySelector('#site-menu');
+if (theme && menuControl) menuControl.parentNode.insertBefore(theme, menuControl);
 
 function setDark(enabled) {
   document.body.classList.toggle('dark', enabled);
